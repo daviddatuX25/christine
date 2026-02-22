@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "_note": "Christine hooks for Cursor. Place at .cursor/hooks.json in project root, or ~/cursor/hooks.json for global use. Requires Cursor 1.7+. Scripts must be chmod +x. See christine/hooks/ for script source.",
+  "hooks": {
+
+    "afterFileEdit": [
+      {
+        "_note": "Run lint on changed file after every edit. Silent on pass.",
+        "command": "bash ~/christine/hooks/pre-commit/lint-diff.sh"
+      },
+      {
+        "_note": "Advisory quality scan after edits. Warns on large files.",
+        "command": "bash ~/christine/hooks/post-edit/quality-scan.sh"
+      }
+    ],
+
+    "beforeShellExecution": [
+      {
+        "_note": "Block destructive shell commands before they run.",
+        "command": "bash ~/christine/hooks/pre-commit/guard-shell.sh"
+      }
+    ],
+
+    "stop": [
+      {
+        "_note": "Run full pre-commit checks when agent session ends.",
+        "command": "bash ~/christine/hooks/pre-commit/lint-diff.sh && bash ~/christine/hooks/pre-commit/type-check.sh && bash ~/christine/hooks/pre-commit/test-affected.sh"
+      },
+      {
+        "_note": "Notify you the session is done so you stop babysitting.",
+        "command": "bash ~/christine/hooks/session/notify.sh"
+      }
+    ]
+
+  }
+}

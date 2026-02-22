@@ -1,0 +1,55 @@
+---
+description: Christine engineering conventions for this project
+alwaysApply: true
+---
+
+# Christine
+
+This project follows Christine engineering conventions.
+
+Read and apply before generating or modifying any code:
+- ~/christine/philosophy/core.md
+- ~/christine/philosophy/on-the-agentic-stack.md
+
+---
+
+## Non-negotiables
+
+- Use deterministic tools for linting, type checking, and tests — do not approximate them in prose
+- Run checks on the diff only — do not re-validate the entire codebase
+- Think in scenarios when writing tests, not in methods or classes
+- Tests must survive refactoring — if a test breaks on an internal restructure with no behavior change, it is the wrong test
+- Encode architectural constraints as automated checks, not as comments or diagrams
+
+---
+
+## Stack
+
+**Preset:** [TALL / MERN / T3 / custom]
+**Languages:** [e.g. TypeScript]
+**Test runner:** [e.g. Vitest]
+**Linter:** [e.g. ESLint + Prettier]
+
+---
+
+## Hooks
+
+The following scripts must run before any commit. Wire them via `.cursor/hooks/` or git hooks:
+
+```
+~/christine/hooks/pre-commit/lint-diff.sh
+~/christine/hooks/pre-commit/type-check.sh
+~/christine/hooks/pre-commit/test-affected.sh
+```
+
+---
+
+## Architecture constraints
+
+[Describe layering rules. Example: core/ must not import from db/ or api/]
+
+---
+
+## Project-specific notes
+
+[Domain quirks, known constraints, decisions already made that Christine doesn't know about]
